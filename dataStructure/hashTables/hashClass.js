@@ -1,5 +1,5 @@
-class HashTabel {
-    constructor(size=53) {
+class HashTable {
+    constructor(size=4) {
         this.keyMap = new Array(size);
     }
     _hash(key) {
@@ -12,4 +12,17 @@ class HashTabel {
         }
         return total;
     }
+    set(key, value) {
+        let index = this._hash(key);
+        if(!this.keyMap[index]) {
+            this.keyMap[index] = [];
+        }
+        this.keyMap[index].push([key, value]);
+    }
 }
+
+let ht = new HashTable();
+ht.set("hello world", "good bye!!");
+ht.set("dogs", "are cool");
+ht.set("cats", "are fine");
+ht.set("i love", "pizza");
