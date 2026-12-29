@@ -19,10 +19,24 @@ class HashTable {
         }
         this.keyMap[index].push([key, value]);
     }
+    get(key) {
+        let index = this._hash(key);
+        if(this.keyMap[index]) {
+            for(let i = 0; i < this.keyMap[index].length; i++) {
+                if(this.keyMap[index][i][0] === key) {
+                    return this.keyMap[index][i][1];
+                }
+            }
+        }
+        return undefined;
+    }
 }
 
-let ht = new HashTable();
-ht.set("hello world", "good bye!!");
-ht.set("dogs", "are cool");
-ht.set("cats", "are fine");
-ht.set("i love", "pizza");
+let ht = new HashTable(17);
+ht.set("maroon","#800000")
+ht.set("yellow","#FFFF00")
+ht.set("olive","#808000")
+ht.set("salmon","#FA8072")
+ht.set("lightcoral","#F08080")
+ht.set("mediumvioletred","#C71585")
+ht.set("plum","#DDA0DD")
